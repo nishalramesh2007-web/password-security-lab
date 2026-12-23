@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Security Lab</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🔐 Password Security Lab</h1>
+    <div class="sub">Interactive companion — strength checking, hashing (MD5 / SHA-256 / bcrypt), and a brute-force demo, all running live in your browser.</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="strength">Strength Checker</button>
+    <button class="tab-btn" data-tab="hashgen">Hash Generator</button>
+    <button class="tab-btn" data-tab="brute">Brute-Force Demo</button>
+  </div>
+
+  <!-- ===================== TAB 1: STRENGTH CHECKER ===================== -->
+  <section class="panel active" id="panel-strength">
+    <h3>Password Strength Checker</h3>
+    <p class="desc">Type a password to see it scored live against five basic checks — the same rules your Python <code>password_strength.py</code> script uses.</p>
+    <label for="strength-input">Test password</label>
+    <input type="text" id="strength-input" placeholder="Type a password to evaluate..." autocomplete="off">
+    <ul class="checklist" id="strength-checks"></ul>
+    <div class="score-bar"><div class="score-fill" id="score-fill" style="width:0%"></div></div>
+    <div class="rating" id="rating-text">Score: 0/5</div>
+  </section>
+
+  <!-- ===================== TAB 2: HASH GENERATOR ===================== -->
+  <section class="panel" id="panel-hashgen">
+    <h3>Password Hash Generator</h3>
+    <p class="desc">Generates MD5, SHA-256, and bcrypt hashes for one password, mirroring <code>password_hashing.py</code>. Hash the same password twice and watch bcrypt change while MD5/SHA-256 stay identical.</p>
+    <label for="hash-input">Password to hash</label>
+    <input type="text" id="hash-input" placeholder="Type a test password..." autocomplete="off">
+    <div class="row">
+      <button class="action" id="hash-btn">Generate Hashes</button>
+    </div>
+    <div class="hash-out" id="hash-out" style="display:none;">
+      <div class="hash-card">
+        <div class="label">MD5 <button class="copy-btn" data-copy="md5-val">Copy</button></div>
+        <div class="value" id="md5-val">—</div>
+        <div class="note">128-bit, unsalted, deterministic — same input always gives this exact output.</div>
+      </div>
+      <div class="hash-card">
+        <div class="label">SHA-256 <button class="copy-btn" data-copy="sha-val">Copy</button></div>
+        <div class="value" id="sha-val">—</div>
+        <div class="note">256-bit, unsalted, deterministic — cryptographically stronger than MD5, but just as fast and just as unsalted.</div>
+      </div>
+      <div class="hash-card">
+        <div class="label">bcrypt <button class="copy-btn" data-copy="bcrypt-val">Copy</button></div>
+        <div class="value" id="bcrypt-val">—</div>
+        <div class="note">Includes a random salt + cost factor baked into the string itself — run it again and this value changes even for the same password.</div>
+      </div>
+    </div>
+    <div class="note-box" id="hash-status">Enter a password and click Generate.</div>
+  </section>
+
+  <!-- ===================== TAB 3: BRUTE-FORCE DEMO ===================== -->
+  <section class="panel" id="panel-brute">
+    <h3>Brute-Force Demonstration</h3>
+    <p class="desc">Picks a short test password, hashes it with all three algorithms, then tries every possible combination of lowercase letters + digits until it finds a match — the same approach as <code>password_bruteforce.py</code>, timed live in this browser.</p>
+    <div class="warn-box">⚠️ Educational only. This only works because the test passwords here are deliberately 1–2 characters. Never use real account passwords or real hashes with this tool.</div>
+
+    <label for="brute-select">Test password</label>
+    <select id="brute-select">
+      <option value="ab">ab</option>
+      <option value="12">12</option>
+      <option value="7g">7g</option>
+      <option value="xy">xy</option>
+      <option value="custom">Custom (max 2 characters)...</option>
+    </select>
+    <div id="brute-custom-wrap" style="display:none; margin-top:10px;">
+      <input type="text" id="brute-custom" placeholder="e.g. z9" maxlength="2">
+    </div>
+
+    <div class="row">
+      <button class="action" id="brute-btn">Run Brute-Force</button>
+      <button class="ghost" id="brute-reset">Reset</button>
+    </div>
+    <div class="progress" id="brute-progress"></div>
+
+    <table id="brute-table" style="display:none;">
+      <thead>
+        <tr><th>Algorithm</th><th>Recovered</th><th>Attempts</th><th>Time</th><th>Speed</th></tr>
+      </thead>
+      <tbody id="brute-tbody"></tbody>
+    </table>
+
+    <div class="legend" id="brute-legend" style="display:none;">
+      <span><span class="status-chip chip-fast">FAST</span> millions of guesses/sec possible</span>
+      <span><span class="status-chip chip-slow">SLOW</span> deliberately expensive per guess</span>
+    </div>
+
+    <div class="note-box">
+      Search space: all combinations of <code>a–z</code> and <code>0–9</code>, length 1–2 for bcrypt and 1–3 for MD5/SHA-256.
+      bcrypt here uses a lowered cost factor (4 rounds instead of the real-world default of ~10–12) purely so the
+      browser demo finishes in seconds — at a real-world cost factor this same search would take dramatically longer.
+      This mirrors the exact same simplification used in the Python script.
+    </div>
+  </section>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
