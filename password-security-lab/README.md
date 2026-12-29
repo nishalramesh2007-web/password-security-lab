@@ -64,7 +64,3 @@ Use `results/comparison_template.md` to record observations from your own runs. 
 - bcrypt is designed for password hashing and supports a configurable work factor.
 - A unique salt helps prevent identical passwords from producing identical stored hashes.
 - Password length and unpredictability are important parts of password strength.
-
-## Disclaimer
-
-This repository is for educational use in a controlled environment only.
